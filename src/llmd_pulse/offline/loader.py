@@ -262,6 +262,7 @@ def _capture_time(base: Path, roots: list[Path], state: ClusterState) -> Capture
 def load_archive(path: str | Path, cluster: str | None = None) -> ClusterState:
     p = Path(path).expanduser()
     with open_source(p) as base:
+        os.listdir(base)  # surface PermissionError instead of "no content" (e.g. SELinux-blocked mounts)
         roots = find_roots(base)
         if not roots:
             raise ArchiveError(f"{p}: no must-gather content (no namespaces/ or cluster-scoped-resources/ directory)")

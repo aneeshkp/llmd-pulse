@@ -8,6 +8,9 @@ from typing import Iterator
 from .engine import ApiError, Resource
 
 
+REQUEST_TIMEOUT = (5, 60)  # (connect, read) seconds for list/log calls
+
+
 class KubeApi:
     def __init__(self, context: str | None = None, kubeconfig: str | None = None):
         try:
@@ -61,12 +64,14 @@ class KubeApi:
         for v in versions:
             fn, kw = self._call(res, namespace, v)
             try:
-                resp = fn(**kw, _preload_content=False)
+                resp = fn(**kw, _preload_content=False, _request_timeout=REQUEST_TIMEOUT)
             except self._client.ApiException as e:
                 last = ApiError(e.status, e.reason or "")
                 if e.status == 404:
                     continue
                 raise last from e
+            except Exception as e:  # urllib3 transport errors are not ConnectionError subclasses
+                raise ConnectionError(f"{type(e).__name__}: {e}") from e
             data = json.loads(resp.data)
             self._version[res.plural + res.gk[0]] = v
             av = self._api_version(res, v)
@@ -85,7 +90,7 @@ class KubeApi:
         w = self._watch.Watch()
         try:
             for ev in w.stream(fn, resource_version=resource_version, timeout_seconds=timeout_seconds,
-                               allow_watch_bookmarks=True, **kw):
+                               allow_watch_bookmarks=True, _request_timeout=(5, timeout_seconds + 30), **kw):
                 obj = ev.get("raw_object") or {}
                 if ev.get("type") != "ERROR":
                     obj.setdefault("kind", res.kind)
@@ -105,7 +110,9 @@ class KubeApi:
         try:
             resp = self.core.read_namespaced_pod_log(pod, namespace, container=container, previous=previous,
                                                      tail_lines=tail_lines, limit_bytes=limit_bytes,
-                                                     _preload_content=False)
+                                                     _preload_content=False, _request_timeout=REQUEST_TIMEOUT)
         except self._client.ApiException as e:
             raise ApiError(e.status, e.reason or "") from e
+        except Exception as e:
+            raise ConnectionError(f"{type(e).__name__}: {e}") from e
         return resp.data.decode("utf-8", "replace")

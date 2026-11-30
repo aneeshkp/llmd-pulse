@@ -1,0 +1,48 @@
+# Run LLM-D Pulse inside a cluster and attach to its TUI when needed.
+#
+#   kubectl apply -f deploy/rbac.yaml -f deploy/incluster.yaml
+#   kubectl -n llm create rolebinding llmd-pulse-read \
+#     --clusterrole=llmd-pulse-namespace-read --serviceaccount=llmd-pulse:llmd-pulse
+#   kubectl -n llmd-pulse exec -it deploy/llmd-pulse -- llmd-pulse live -n llm
+#
+# The pod idles; each `exec -it` starts a TUI session with the pod's read-only ServiceAccount.
+# Works under OpenShift's restricted SCC (no fixed UID, no privileges, read-only root filesystem).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llmd-pulse
+  namespace: llmd-pulse
+  labels: {app.kubernetes.io/name: llmd-pulse}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/name: llmd-pulse}
+  template:
+    metadata:
+      labels: {app.kubernetes.io/name: llmd-pulse}
+    spec:
+      serviceAccountName: llmd-pulse
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: pulse
+          image: quay.io/aneeshkp/llmd-pulse:latest
+          imagePullPolicy: IfNotPresent
+          # PID 1 gets no default SIGTERM handling; trap it so the pod stops immediately.
+          command: ["/bin/sh", "-c", "trap 'exit 0' TERM INT; while :; do sleep 3600 & wait $!; done"]
+          stdin: true
+          tty: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          volumeMounts:
+            - {name: home, mountPath: /home/pulse}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: home, emptyDir: {}}
+        - {name: tmp, emptyDir: {sizeLimit: 2Gi}}   # room to unpack a copied-in must-gather tarball

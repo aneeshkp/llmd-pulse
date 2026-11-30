@@ -123,9 +123,38 @@ The status bar shows the archive format, the platform, and the capture time with
 * **See how the agent got there** with `t`: its tool calls and decisions.
 * **Export for a support case or CI:** `--json` prints everything, and `--trace-dir traces/` writes one file per snapshot.
 
-### Running inside the cluster
+### 6. Container image (local or in any cluster)
 
-This is not supported yet. The TUI needs an interactive terminal. The client falls back to in-cluster credentials, so `llmd-pulse live --once --json` could run as a Job under the `llmd-pulse` ServiceAccount, but no container image or Job manifest is provided or tested.
+The image is `quay.io/aneeshkp/llmd-pulse`: UBI 9 minimal with Python 3.11, running as a non-root user, about 400 MB. The TUI works in a container as long as it gets a terminal (`-it`); no web UI is needed.
+
+```sh
+# Locally
+docker run --rm -it quay.io/aneeshkp/llmd-pulse demo
+docker run --rm -it -v "$PWD/must-gather.local.1777391493:/data/must-gather.local.1777391493:ro,z" \
+  quay.io/aneeshkp/llmd-pulse offline /data/must-gather.local.1777391493
+docker run --rm -it -v "$PWD/mg.tar.gz:/data/mg.tar.gz:ro,z" --network none quay.io/aneeshkp/llmd-pulse offline /data/mg.tar.gz
+docker run --rm -it -v /tmp/pulse.kc:/home/pulse/.kube/config:ro,z quay.io/aneeshkp/llmd-pulse live -n llm
+```
+
+* **SELinux hosts (Fedora/RHEL):** keep the `,z` mount option, or use `--security-opt label=disable`. Otherwise the container cannot read the mounted files.
+* **Kubeconfig in the container:** use a token-based kubeconfig, such as the ServiceAccount kubeconfig from step 3. Kubeconfigs that call exec plugins (`aws eks get-token`, `kubelogin`, `oc` login helpers) won't work, because those binaries are not in the image.
+* **`--network none`:** works for offline analysis and proves nothing leaves the machine.
+* **Mount archives under their original name** (as above). The name `must-gather.local.<unix-time>` gives the capture time and the cluster label; mounted as plain `/data`, Pulse falls back to a less precise estimate.
+
+```sh
+# In a cluster: an idle pod you attach to with the read-only ServiceAccount
+kubectl apply -f deploy/rbac.yaml -f deploy/incluster.yaml
+kubectl -n llm create rolebinding llmd-pulse-read \
+  --clusterrole=llmd-pulse-namespace-read --serviceaccount=llmd-pulse:llmd-pulse
+kubectl -n llmd-pulse exec -it deploy/llmd-pulse -- llmd-pulse live -n llm           # TUI
+kubectl -n llmd-pulse exec deploy/llmd-pulse -- llmd-pulse live -n llm --once --json  # report
+
+# Analyse a must-gather from inside the cluster
+kubectl -n llmd-pulse cp mg.tar.gz "$(kubectl -n llmd-pulse get pod -l app.kubernetes.io/name=llmd-pulse -o name | cut -d/ -f2)":/tmp/mg.tar.gz
+kubectl -n llmd-pulse exec -it deploy/llmd-pulse -- llmd-pulse offline /tmp/mg.tar.gz
+```
+
+To build the image yourself: `docker build -t llmd-pulse .`
 
 ## Terminal UI
 

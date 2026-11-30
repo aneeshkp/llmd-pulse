@@ -29,6 +29,10 @@ def _offline(paths: list[str], args) -> int:
     except ArchiveError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+    except PermissionError as e:
+        print(f"error: cannot read {e.filename}: permission denied"
+              " (in a container on an SELinux host, mount with ':z' or use --security-opt label=disable)", file=sys.stderr)
+        return 2
     if args.trace_dir:
         for s in tl.snapshots:
             print(f"trace written: {write_traces(args.trace_dir, s.state, s.incidents, s.scan)}", file=sys.stderr)
@@ -73,13 +77,24 @@ def _live(args) -> int:
         incidents = engine.evaluate()
         if trace_dir:
             print(f"trace written: {write_traces(trace_dir, engine.state, incidents, None)}", file=sys.stderr)
+        from .state import EVENT, NODE, POD
+
+        down = sorted(f"{gk[1]}{'/' + ns if ns else ''}" for (gk, ns), h in engine.health.items()
+                      if gk in (POD, NODE, EVENT) and not h.connected)
         if args.json:
-            print(json.dumps(to_json(engine.state, incidents), indent=2, default=str))
+            out = to_json(engine.state, incidents)
+            out["unreachable_sources"] = down
+            print(json.dumps(out, indent=2, default=str))
         else:
             print(to_text(engine.state, incidents))
             for (gk, ns), h in sorted(engine.health.items(), key=lambda x: (x[0][0][1], x[0][1] or "")):
                 if h.coverage in ("forbidden", "not_installed") or not h.connected:
-                    print(f"source {gk[1]}{'/' + ns if ns else ''}: {h.coverage} {h.last_error}")
+                    kind = f"{gk[1]}.{gk[0]}" if gk[0] else gk[1]
+                    print(f"source {kind}{'/' + ns if ns else ''}: {h.coverage} {h.last_error}")
+        if down:
+            print(f"WARNING: could not read {', '.join(down)} from the cluster; results are incomplete "
+                  "and 'no incidents' does not mean healthy.", file=sys.stderr)
+            return 3
         return 0
     from .tui.app import PulseApp
     from .tui.sources import LiveSource
