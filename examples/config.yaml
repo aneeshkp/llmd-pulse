@@ -1,0 +1,19 @@
+# llmd-pulse live --config examples/config.yaml
+# Every key is optional; CLI flags override these values.
+
+cluster_name: aks-eastus2-llmd     # label shown in the UI (default: kube context name)
+context: null                      # kubeconfig context (default: current context)
+kubeconfig: null                   # path (default: $KUBECONFIG or ~/.kube/config, then in-cluster)
+
+# Namespaces to watch. Empty = all namespaces (needs llmd-pulse-namespace-read bound cluster-wide).
+# With a list, bind llmd-pulse-namespace-read in each namespace (see deploy/rbac.yaml).
+namespaces:
+  - llm
+  - redhat-ods-applications
+
+reconcile_interval_seconds: 60     # full relist; catches deletions a watch might miss
+watch_timeout_seconds: 300         # server-side watch timeout; watches restart from the last resourceVersion
+stale_after_seconds: 120           # sources silent/disconnected longer than this make incidents STALE (never resolved)
+log_tail_lines: 200                # bounded log fetch per container (pods in active crash/readiness incidents only)
+log_limit_bytes: 65536
+trace_dir: null                    # write agent tool calls + decisions as JSON here

@@ -1,0 +1,17 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    name: qwen-epp-service
+    namespace: llm
+    resourceVersion: '900'
+    uid: 0dfc0df2-8c8c-e4db-fb1a-b1143545b23f
+  spec:
+    ports:
+    - name: grpc
+      port: 9002
+    selector: {}
+kind: List
+metadata:
+  resourceVersion: ''

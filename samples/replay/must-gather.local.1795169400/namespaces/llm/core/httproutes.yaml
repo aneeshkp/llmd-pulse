@@ -1,0 +1,90 @@
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    name: qwen-route
+    namespace: llm
+    ownerReferences:
+    - apiVersion: serving.kserve.io/v1alpha2
+      controller: true
+      kind: LLMInferenceService
+      name: qwen
+      uid: 92b42f6a-900a-8530-0317-7088a5c0fd5d
+    resourceVersion: '910'
+    uid: 54aa3e32-4f97-32da-776d-4eed0d64dea3
+  spec:
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: inference-gateway
+      namespace: redhat-ods-applications
+    rules:
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: qwen-inference-pool
+        port: 8000
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /llm/qwen-route/v1/completions
+  status:
+    parents:
+    - conditions:
+      - reason: Accepted
+        status: 'True'
+        type: Accepted
+      - reason: ResolvedRefs
+        status: 'True'
+        type: ResolvedRefs
+      controllerName: istio.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: inference-gateway
+        namespace: redhat-ods-applications
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    name: gemma-route
+    namespace: llm
+    ownerReferences: []
+    resourceVersion: '910'
+    uid: f92abdc8-852e-d1fd-24b1-f3ba79be7bde
+  spec:
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: inference-gateway
+      namespace: redhat-ods-applications
+    rules:
+    - backendRefs:
+      - group: inference.networking.k8s.io
+        kind: InferencePool
+        name: gemma-inference-pool
+        port: 8000
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /llm/gemma-route/v1/completions
+  status:
+    parents:
+    - conditions:
+      - reason: Accepted
+        status: 'True'
+        type: Accepted
+      - reason: BackendNotFound
+        status: 'False'
+        type: ResolvedRefs
+      controllerName: istio.io/gateway-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: inference-gateway
+        namespace: redhat-ods-applications
+kind: List
+metadata:
+  resourceVersion: ''

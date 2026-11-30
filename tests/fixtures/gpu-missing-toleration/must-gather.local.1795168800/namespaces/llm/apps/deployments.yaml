@@ -1,0 +1,32 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    creationTimestamp: '2026-11-20T08:00:00Z'
+    labels: &id001
+      app.kubernetes.io/name: qwen
+      app.kubernetes.io/part-of: llminferenceservice
+      kserve.io/component: workload
+    name: qwen-kserve
+    namespace: llm
+    ownerReferences:
+    - apiVersion: serving.kserve.io/v1alpha2
+      blockOwnerDeletion: true
+      controller: true
+      kind: LLMInferenceService
+      name: qwen
+      uid: 92b42f6a-900a-8530-0317-7088a5c0fd5d
+    resourceVersion: '600'
+    uid: 057c1bbc-2ec1-27dd-8359-abd6e9c00e71
+  spec:
+    replicas: 2
+    selector:
+      matchLabels: *id001
+  status:
+    availableReplicas: 0
+    readyReplicas: 0
+    replicas: 2
+kind: List
+metadata:
+  resourceVersion: ''

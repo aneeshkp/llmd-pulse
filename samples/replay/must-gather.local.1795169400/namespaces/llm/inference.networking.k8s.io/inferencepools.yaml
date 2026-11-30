@@ -1,0 +1,74 @@
+apiVersion: v1
+items:
+- apiVersion: inference.networking.k8s.io/v1
+  kind: InferencePool
+  metadata:
+    name: qwen-inference-pool
+    namespace: llm
+    ownerReferences:
+    - apiVersion: serving.kserve.io/v1alpha2
+      controller: true
+      kind: LLMInferenceService
+      name: qwen
+      uid: 92b42f6a-900a-8530-0317-7088a5c0fd5d
+    resourceVersion: '920'
+    uid: 62430e71-d914-ea9f-dd73-c49b5e941ca6
+  spec:
+    endpointPickerRef:
+      failureMode: FailOpen
+      group: ''
+      kind: Service
+      name: qwen-epp-service
+      port:
+        number: 9002
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: qwen
+        app.kubernetes.io/part-of: llminferenceservice
+        kserve.io/component: workload
+    targetPorts:
+    - number: 8000
+  status:
+    parents:
+    - conditions:
+      - reason: Accepted
+        status: 'True'
+        type: Accepted
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: inference-gateway
+- apiVersion: inference.networking.k8s.io/v1
+  kind: InferencePool
+  metadata:
+    name: orphan-pool
+    namespace: llm
+    ownerReferences: []
+    resourceVersion: '920'
+    uid: d17afcb7-97e3-8806-68e1-ecc423c04757
+  spec:
+    endpointPickerRef:
+      failureMode: FailOpen
+      group: ''
+      kind: Service
+      name: orphan-epp-service
+      port:
+        number: 9002
+    selector:
+      matchLabels:
+        app.kubernetes.io/name: does-not-exist
+    targetPorts:
+    - number: 8000
+  status:
+    parents:
+    - conditions:
+      - reason: Accepted
+        status: 'True'
+        type: Accepted
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: inference-gateway
+kind: List
+metadata:
+  resourceVersion: ''

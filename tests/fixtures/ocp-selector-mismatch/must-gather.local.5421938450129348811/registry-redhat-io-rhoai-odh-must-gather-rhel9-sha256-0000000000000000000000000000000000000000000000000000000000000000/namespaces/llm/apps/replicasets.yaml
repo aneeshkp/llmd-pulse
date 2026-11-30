@@ -1,0 +1,22 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:00:00Z'
+    name: qwen-kserve-7d9f8b6c5
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: qwen-kserve
+      uid: 057c1bbc-2ec1-27dd-8359-abd6e9c00e71
+    resourceVersion: '610'
+    uid: cafe9b55-6a37-f2a2-3b87-aeac6072cd1d
+  spec: {}
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ''

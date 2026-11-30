@@ -1,0 +1,90 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:10:00Z'
+    name: llama-kserve-5b6c7d8e9
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: llama-kserve
+      uid: 5295b755-7335-5d7d-ff2e-be219bcbec7f
+    resourceVersion: '610'
+    uid: f224d8df-18fe-a47d-52cf-127da90934dd
+  spec: {}
+  status: {}
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:10:00Z'
+    name: qwen-kserve-7d9f8b6c5
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: qwen-kserve
+      uid: 057c1bbc-2ec1-27dd-8359-abd6e9c00e71
+    resourceVersion: '610'
+    uid: cafe9b55-6a37-f2a2-3b87-aeac6072cd1d
+  spec: {}
+  status: {}
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:10:00Z'
+    name: granite-kserve-6c5d4e3f2
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: granite-kserve
+      uid: 97f96663-66ec-f75b-3e2f-355f0bbd277b
+    resourceVersion: '610'
+    uid: 5fdbc819-93e8-cb7d-4a32-5b9eccf86720
+  spec: {}
+  status: {}
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:10:00Z'
+    name: mistral-kserve-58f6d7c9b
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: mistral-kserve
+      uid: 81063cc3-23dd-6ab2-019b-a19761647a35
+    resourceVersion: '610'
+    uid: b4b57e81-7069-732f-1389-47c366ef52c9
+  spec: {}
+  status: {}
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    creationTimestamp: '2026-11-20T08:10:00Z'
+    name: phi-kserve-7b8c9d0e1
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: phi-kserve
+      uid: e9993f30-fdc5-9cad-fa76-10fb6e66efac
+    resourceVersion: '610'
+    uid: 9ff2016c-9d81-0146-3527-ef0d77a91edf
+  spec: {}
+  status: {}
+kind: List
+metadata:
+  resourceVersion: ''

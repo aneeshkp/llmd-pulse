@@ -1,0 +1,108 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 16
+  eventTime: null
+  firstTimestamp: '2026-11-20T09:30:00Z'
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: qwen-kserve-7d9f8b6c5-x2x9z
+    namespace: llm
+    uid: 41cbc422-6e04-f5db-664e-06eb6bae70df
+  kind: Event
+  lastTimestamp: '2026-11-20T10:08:00Z'
+  message: '0/4 nodes are available: 1 Insufficient nvidia.com/gpu, 1 node(s) had
+    untolerated taint {sku: gpu}, 2 Insufficient nvidia.com/gpu. preemption: 0/4 nodes
+    are available: 2 No preemption victims found for incoming pod, 2 Preemption is
+    not helpful for scheduling.'
+  metadata:
+    name: qwen-kserve-7d9f8b6c5-x2x9z.c546ebe7882eda51
+    namespace: llm
+    resourceVersion: '800'
+    uid: 31716621-e4ef-31a8-58d3-1511599cf6b7
+  reason: FailedScheduling
+  reportingComponent: default-scheduler
+  reportingInstance: ''
+  source:
+    component: default-scheduler
+  type: Warning
+- apiVersion: v1
+  count: 5
+  eventTime: null
+  firstTimestamp: '2026-11-20T09:48:00Z'
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: granite-kserve-6c5d4e3f2-p8k2d
+    namespace: llm
+    uid: 7c942b1c-d36f-3769-e5db-8354c784a3d5
+  kind: Event
+  lastTimestamp: '2026-11-20T10:08:00Z'
+  message: 'Failed to pull image "quay.io/acme-private/granite-vllm:1.4": rpc error:
+    code = Unknown desc = failed to pull and unpack image "quay.io/acme-private/granite-vllm:1.4":
+    failed to resolve reference "quay.io/acme-private/granite-vllm:1.4": unexpected
+    status from HEAD request: 401 UNAUTHORIZED'
+  metadata:
+    name: granite-kserve-6c5d4e3f2-p8k2d.6226700733190ba6
+    namespace: llm
+    resourceVersion: '800'
+    uid: 86113a62-ab97-d795-810f-ec9a8016c71a
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: ''
+  source:
+    component: kubelet
+  type: Warning
+- apiVersion: v1
+  count: 8
+  eventTime: null
+  firstTimestamp: '2026-11-20T09:48:00Z'
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: mistral-kserve-58f6d7c9b-q7r4t
+    namespace: llm
+    uid: f9fe9e7c-a5c5-7aac-8ba4-ae3c439e3401
+  kind: Event
+  lastTimestamp: '2026-11-20T10:08:00Z'
+  message: Back-off restarting failed container main in pod mistral-kserve-58f6d7c9b-q7r4t
+  metadata:
+    name: mistral-kserve-58f6d7c9b-q7r4t.e5eec5581d601aa1
+    namespace: llm
+    resourceVersion: '800'
+    uid: c86b6afe-18bd-0c1c-ccd6-217dadfa6e69
+  reason: BackOff
+  reportingComponent: kubelet
+  reportingInstance: ''
+  source:
+    component: kubelet
+  type: Warning
+- apiVersion: v1
+  count: 24
+  eventTime: null
+  firstTimestamp: '2026-11-20T09:48:00Z'
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: phi-kserve-7b8c9d0e1-k3m5n
+    namespace: llm
+    uid: 99c3874c-ccfc-96b6-206c-96202403c69e
+  kind: Event
+  lastTimestamp: '2026-11-20T10:08:00Z'
+  message: 'Startup probe failed: Get "https://10.244.2.55:8000/health": dial tcp
+    10.244.2.55:8000: connect: connection refused'
+  metadata:
+    name: phi-kserve-7b8c9d0e1-k3m5n.2b212c3e1d219c3f
+    namespace: llm
+    resourceVersion: '800'
+    uid: bcb702c7-bc72-086c-5110-3057fe986479
+  reason: Unhealthy
+  reportingComponent: kubelet
+  reportingInstance: ''
+  source:
+    component: kubelet
+  type: Warning
+kind: EventList
+metadata:
+  resourceVersion: ''

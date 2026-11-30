@@ -1,0 +1,71 @@
+apiVersion: v1
+items:
+- apiVersion: serving.kserve.io/v1alpha2
+  kind: LLMInferenceService
+  metadata:
+    creationTimestamp: '2026-11-20T08:00:00Z'
+    name: qwen
+    namespace: llm
+    resourceVersion: '500'
+    uid: 92b42f6a-900a-8530-0317-7088a5c0fd5d
+  spec:
+    model:
+      name: Qwen/Qwen3-0.6B
+      uri: hf://Qwen/Qwen3-0.6B
+    replicas: 2
+    router:
+      gateway: {}
+      route: {}
+      scheduler: {}
+  status:
+    conditions:
+    - reason: Progressing
+      status: 'False'
+      type: Ready
+- apiVersion: serving.kserve.io/v1alpha2
+  kind: LLMInferenceService
+  metadata:
+    creationTimestamp: '2026-11-20T08:00:00Z'
+    name: mistral
+    namespace: llm
+    resourceVersion: '500'
+    uid: d6163578-f777-5f92-4a64-a4f1704e2eba
+  spec:
+    model:
+      name: Qwen/Qwen3-0.6B
+      uri: hf://Qwen/Qwen3-0.6B
+    replicas: 2
+    router:
+      gateway: {}
+      route: {}
+      scheduler: {}
+  status:
+    conditions:
+    - reason: Progressing
+      status: 'False'
+      type: Ready
+- apiVersion: serving.kserve.io/v1alpha2
+  kind: LLMInferenceService
+  metadata:
+    creationTimestamp: '2026-11-20T08:00:00Z'
+    name: phi
+    namespace: llm
+    resourceVersion: '500'
+    uid: 2c347f8b-7b79-6900-ca27-81e4920b5abb
+  spec:
+    model:
+      name: Qwen/Qwen3-0.6B
+      uri: hf://Qwen/Qwen3-0.6B
+    replicas: 2
+    router:
+      gateway: {}
+      route: {}
+      scheduler: {}
+  status:
+    conditions:
+    - reason: Progressing
+      status: 'False'
+      type: Ready
+kind: List
+metadata:
+  resourceVersion: ''

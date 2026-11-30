@@ -1,0 +1,69 @@
+Screen {
+    layout: vertical;
+}
+
+#status {
+    height: 1;
+    background: $boost;
+    color: $text-muted;
+    padding: 0 1;
+}
+
+#filter {
+    height: 3;
+    display: none;
+}
+
+#filter.visible {
+    display: block;
+}
+
+#main {
+    layout: grid;
+    grid-size: 2 4;
+    grid-columns: 1fr 1fr;
+    grid-rows: 3fr 2fr 3fr 3fr;
+    height: 1fr;
+}
+
+.pane {
+    border: round $primary 40%;
+    height: 100%;
+}
+
+.pane:focus-within, .pane:focus {
+    border: round $accent;
+}
+
+#incidents {
+    column-span: 2;
+}
+
+#explain-pane {
+    row-span: 2;
+}
+
+#logs-pane {
+    column-span: 2;
+}
+
+/* Compact layout: incidents on top, one detail pane below (keys 2-5 switch). */
+#main.compact {
+    layout: vertical;
+}
+
+#main.compact > .pane {
+    height: 1fr;
+}
+
+#main.compact > #incidents {
+    height: 40%;
+}
+
+#main.compact > .detail {
+    display: none;
+}
+
+#main.compact > .detail.active {
+    display: block;
+}

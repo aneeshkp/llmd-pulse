@@ -1,0 +1,482 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels: {}
+    name: llama-kserve-5b6c7d8e9-00000
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: llama-kserve-5b6c7d8e9
+      uid: f224d8df-18fe-a47d-52cf-127da90934dd
+    resourceVersion: '700'
+    uid: b6051274-a03e-a39b-dfea-34bd09e7eff2
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    nodeName: aks-gpupool-12345678-vmss000000
+    tolerations:
+    - &id001
+      effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - &id002
+      effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - &id003
+      effect: NoSchedule
+      key: nvidia.com/gpu
+      operator: Exists
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'True'
+      type: ContainersReady
+    - status: 'True'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ready: true
+      restartCount: 0
+      state:
+        running:
+          startedAt: '2026-11-20T09:20:00Z'
+    phase: Running
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels: {}
+    name: llama-kserve-5b6c7d8e9-00001
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: llama-kserve-5b6c7d8e9
+      uid: f224d8df-18fe-a47d-52cf-127da90934dd
+    resourceVersion: '700'
+    uid: df4b0593-9fe0-de63-1710-8f0ee36a5b62
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    nodeName: aks-gpupool-12345678-vmss000000
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'True'
+      type: ContainersReady
+    - status: 'True'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ready: true
+      restartCount: 0
+      state:
+        running:
+          startedAt: '2026-11-20T09:20:00Z'
+    phase: Running
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels: {}
+    name: llama-kserve-5b6c7d8e9-00002
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: llama-kserve-5b6c7d8e9
+      uid: f224d8df-18fe-a47d-52cf-127da90934dd
+    resourceVersion: '700'
+    uid: a209946e-567e-e454-aba2-4c90d7800cf5
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    nodeName: aks-gpupool-12345678-vmss000001
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'True'
+      type: ContainersReady
+    - status: 'True'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ready: true
+      restartCount: 0
+      state:
+        running:
+          startedAt: '2026-11-20T09:20:00Z'
+    phase: Running
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels: {}
+    name: llama-kserve-5b6c7d8e9-00003
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: llama-kserve-5b6c7d8e9
+      uid: f224d8df-18fe-a47d-52cf-127da90934dd
+    resourceVersion: '700'
+    uid: 4957dc7e-05d4-1d19-1391-577361825dd4
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    nodeName: aks-gpupool-12345678-vmss000001
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'True'
+      type: ContainersReady
+    - status: 'True'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ready: true
+      restartCount: 0
+      state:
+        running:
+          startedAt: '2026-11-20T09:20:00Z'
+    phase: Running
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels:
+      app.kubernetes.io/name: qwen
+      app.kubernetes.io/part-of: llminferenceservice
+      kserve.io/component: workload
+    name: qwen-kserve-7d9f8b6c5-x2x9z
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: qwen-kserve-7d9f8b6c5
+      uid: cafe9b55-6a37-f2a2-3b87-aeac6072cd1d
+    resourceVersion: '700'
+    uid: 41cbc422-6e04-f5db-664e-06eb6bae70df
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+  status:
+    conditions:
+    - lastTransitionTime: '2026-11-20T09:40:00Z'
+      message: 0/3 nodes are available
+      reason: Unschedulable
+      status: 'False'
+      type: PodScheduled
+    phase: Pending
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels:
+      app.kubernetes.io/name: granite
+      kserve.io/component: workload
+    name: granite-kserve-6c5d4e3f2-p8k2d
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: granite-kserve-6c5d4e3f2
+      uid: 5fdbc819-93e8-cb7d-4a32-5b9eccf86720
+    resourceVersion: '700'
+    uid: 7c942b1c-d36f-3769-e5db-8354c784a3d5
+  spec:
+    containers:
+    - image: quay.io/acme-private/granite-vllm:1.4
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+        requests:
+          cpu: '2'
+          memory: 16Gi
+    nodeName: aks-nodepool1-12345678-vmss000000
+    tolerations:
+    - *id001
+    - *id002
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'False'
+      type: ContainersReady
+    - reason: ContainersNotReady
+      status: 'False'
+      type: Ready
+    containerStatuses:
+    - image: quay.io/acme-private/granite-vllm:1.4
+      name: main
+      ready: false
+      restartCount: 0
+      state:
+        waiting:
+          message: Back-off pulling image
+          reason: ImagePullBackOff
+    phase: Pending
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels:
+      app.kubernetes.io/name: mistral
+      kserve.io/component: workload
+    name: mistral-kserve-58f6d7c9b-q7r4t
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: mistral-kserve-58f6d7c9b
+      uid: b4b57e81-7069-732f-1389-47c366ef52c9
+    resourceVersion: '700'
+    uid: f9fe9e7c-a5c5-7aac-8ba4-ae3c439e3401
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+    nodeName: aks-gputaint-12345678-vmss000000
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+    - effect: NoSchedule
+      key: sku
+      operator: Equal
+      value: gpu
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'False'
+      type: ContainersReady
+    - reason: ContainersNotReady
+      status: 'False'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      lastState:
+        terminated:
+          exitCode: 1
+          finishedAt: '2026-11-20T10:08:00Z'
+          reason: Error
+      name: main
+      ready: false
+      restartCount: 6
+      state:
+        waiting:
+          reason: CrashLoopBackOff
+    phase: Running
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-11-20T09:30:00Z'
+    labels:
+      app.kubernetes.io/name: phi
+      kserve.io/component: workload
+    name: phi-kserve-7b8c9d0e1-k3m5n
+    namespace: llm
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: phi-kserve-7b8c9d0e1
+      uid: 9ff2016c-9d81-0146-3527-ef0d77a91edf
+    resourceVersion: '700'
+    uid: 99c3874c-ccfc-96b6-206c-96202403c69e
+  spec:
+    containers:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ports:
+      - containerPort: 8000
+        name: http
+      resources:
+        limits:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+        requests:
+          cpu: '2'
+          memory: 16Gi
+          nvidia.com/gpu: '1'
+      startupProbe:
+        failureThreshold: 60
+        httpGet:
+          path: /health
+          port: 8000
+          scheme: HTTPS
+        initialDelaySeconds: 30
+        periodSeconds: 10
+    nodeName: aks-gputaint-12345678-vmss000000
+    tolerations:
+    - *id001
+    - *id002
+    - *id003
+    - effect: NoSchedule
+      key: sku
+      operator: Exists
+  status:
+    conditions:
+    - status: 'True'
+      type: PodScheduled
+    - status: 'True'
+      type: Initialized
+    - status: 'False'
+      type: ContainersReady
+    - reason: ContainersNotReady
+      status: 'False'
+      type: Ready
+    containerStatuses:
+    - image: registry.redhat.io/rhaiis/vllm-cuda-rhel9:3.2
+      name: main
+      ready: false
+      restartCount: 0
+      state:
+        running:
+          startedAt: '2026-11-20T09:20:00Z'
+    phase: Running
+kind: List
+metadata:
+  resourceVersion: ''

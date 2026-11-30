@@ -1,0 +1,2 @@
+INFO 11-20 09:59:10 [api_server.py:1839] vLLM API server version 0.11.0
+INFO 11-20 09:59:12 [weight_utils.py:296] Loading safetensors checkpoint shards: 35% Completed | 7/20

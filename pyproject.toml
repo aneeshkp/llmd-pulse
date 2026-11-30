@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmd-pulse"
+version = "0.1.0"
+description = "Read-only terminal investigator for llm-d deployments (live clusters and must-gather archives)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "textual>=8.0",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+live = ["kubernetes>=30.0"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "kubernetes>=30.0"]
+
+[project.scripts]
+llmd-pulse = "llmd_pulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+llmd_pulse = ["tui/*.tcss"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "real_archive: runs against real must-gather archives named in LLMD_PULSE_REAL_ARCHIVES (skipped otherwise)",
+]
