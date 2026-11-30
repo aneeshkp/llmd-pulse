@@ -7,6 +7,16 @@ A read-only terminal application for investigating llm-d deployment problems.
 
 Every conclusion cites evidence that exists in the source data. When the evidence fits more than one cause, Pulse reports that uncertainty instead of picking one.
 
+![LLM-D Pulse: GPU scheduling incident](docs/images/pulse-gpu-incident.png)
+
+*`llmd-pulse demo`: the selected GPU scheduling incident drives the other panes, namely the Event timeline with the incident window and capture time, the cited Events (★), the logs (stating when none were collected), and the explanation with per-node evidence and its source file.*
+
+![LLM-D Pulse: replaying several must-gather snapshots](docs/images/pulse-replay-timeline.png)
+
+*`llmd-pulse demo --replay`: three archives of the same cluster. The timeline marks each snapshot (◆ = current), shows the incident's status in each one (`active → active → recovered`), and flags the 2h gap with no data.*
+
+Screenshots are regenerated with `python scripts/screenshots.py` (needs Chrome/Chromium).
+
 ## Quick start
 
 ```sh
