@@ -1,0 +1,14 @@
+# Keep the default gitleaks rules; only suppress the synthetic canary below.
+[extend]
+useDefault = true
+
+# scripts/make_fixtures.py writes this value (base64 of "SHOULD-NOT-BE-LOADED")
+# into every fixture's core/secrets.yaml, and tests/test_safety.py asserts the
+# offline loader never reads it. Match the exact value only: a path allowlist on
+# secrets.yaml would hide real credentials copied into future must-gather fixtures.
+# "[=]" matches "=" but keeps the exact canary string out of this file, so
+# scanners that do not read this config do not flag the config itself.
+[allowlist]
+description = "Synthetic secrets.yaml canary from scripts/make_fixtures.py"
+regexTarget = "match"
+regexes = ['''U0hPVUxELU5PVC1CRS1MT0FERUQ[=]''']
